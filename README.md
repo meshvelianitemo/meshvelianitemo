@@ -1,35 +1,29 @@
 <!--
   A terminal that fetches me, with the hero of my game Lantern Wanderer as its picture.
   The GIF is redrawn every night with fresh numbers: .github/workflows/wanderer.yml (scripts/wanderer.py).
+  The panels below it are drawn once, by scripts/panels.py, in a light and a dark version each:
+  GitHub hides the copy whose link ends in the other theme's #gh-...-mode-only.
 -->
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/meshvelianitemo/meshvelianitemo/output/wanderer.gif" width="100%" alt="A terminal runs ./wanderer --fetch. The hooded wanderer from Lantern Wanderer appears in pixel art, holding a glowing lantern, beside: OS Windows 7, 10 and 11 and macOS; Linux Mint, Ubuntu and Ubuntu Server; host TeraBank, IT Support; kernel C#, ASP.NET Core, EF Core; days on GitHub; languages C#, SQL, Java, Python; quest log: junior .NET backend developer, studying .NET at EPAM, Swift at TBC and CS at BTU, Lantern Wanderer; contact: LinkedIn linkedin.com/in/temomeshveliani, email temomeshveliani777@gmail.com, open to work.">
 </p>
 
-### `~/work $ ls`
+<p align="center">
+  <img src="assets/panels/light/work.png#gh-light-mode-only" width="100%" alt="temo@old-hollow ~/work> ls"><img src="assets/panels/dark/work.png#gh-dark-mode-only" width="100%" alt="temo@old-hollow ~/work> ls"><br>
+  <a href="https://github.com/meshvelianitemo/ECommerceNew#gh-light-mode-only"><img src="assets/panels/light/ecommercenew.png" width="50%" alt="ECommerceNew: e-commerce platform with a Clean Architecture and CQRS API, JWT and Google sign-in, PayPal, S3 images and a Next.js storefront. ASP.NET Core, SQL Server, Next.js, Docker."></a><a href="https://github.com/meshvelianitemo/ECommerceNew#gh-dark-mode-only"><img src="assets/panels/dark/ecommercenew.png" width="50%" alt="ECommerceNew: e-commerce platform with a Clean Architecture and CQRS API, JWT and Google sign-in, PayPal, S3 images and a Next.js storefront. ASP.NET Core, SQL Server, Next.js, Docker."></a><a href="https://github.com/meshvelianitemo/_InnoShop#gh-light-mode-only"><img src="assets/panels/light/innoshop.png" width="50%" alt="InnoShop: Web API split into User and Product services, JWT in HTTP-only cookies, email verification. ASP.NET Core, microservices."></a><a href="https://github.com/meshvelianitemo/_InnoShop#gh-dark-mode-only"><img src="assets/panels/dark/innoshop.png" width="50%" alt="InnoShop: Web API split into User and Product services, JWT in HTTP-only cookies, email verification. ASP.NET Core, microservices."></a><br>
+  <a href="https://github.com/meshvelianitemo/WarehouseManager#gh-light-mode-only"><img src="assets/panels/light/warehousemanager.png" width="50%" alt="WarehouseManager: warehouse management with a layered Web API and a WinForms desktop client. ASP.NET Core, WinForms, SQL Server."></a><a href="https://github.com/meshvelianitemo/WarehouseManager#gh-dark-mode-only"><img src="assets/panels/dark/warehousemanager.png" width="50%" alt="WarehouseManager: warehouse management with a layered Web API and a WinForms desktop client. ASP.NET Core, WinForms, SQL Server."></a><a href="https://github.com/meshvelianitemo/FinSight#gh-light-mode-only"><img src="assets/panels/light/finsight.png" width="50%" alt="FinSight: personal finance tracker with budgets, spending analytics and monthly reports. ASP.NET Core, SQL Server."></a><a href="https://github.com/meshvelianitemo/FinSight#gh-dark-mode-only"><img src="assets/panels/dark/finsight.png" width="50%" alt="FinSight: personal finance tracker with budgets, spending analytics and monthly reports. ASP.NET Core, SQL Server."></a><br>
+  <a href="https://github.com/meshvelianitemo?tab=repositories&language=tsql#gh-light-mode-only"><img src="assets/panels/light/sql-databases.png" width="100%" alt="SQL databases (T-SQL): ECommerce-SQL-DB, an e-commerce schema with triggers for stock consistency and safe orders; Normalized_DB, a relational model normalized up to 3NF with seed scripts."></a><a href="https://github.com/meshvelianitemo?tab=repositories&language=tsql#gh-dark-mode-only"><img src="assets/panels/dark/sql-databases.png" width="100%" alt="SQL databases (T-SQL): ECommerce-SQL-DB, an e-commerce schema with triggers for stock consistency and safe orders; Normalized_DB, a relational model normalized up to 3NF with seed scripts."></a>
+</p>
 
-| | what it is | built with |
-|---|---|---|
-| [**ECommerceNew**](https://github.com/meshvelianitemo/ECommerceNew) | e-commerce platform: Clean Architecture + CQRS API, JWT and Google sign-in, PayPal, S3 images, Next.js storefront | ASP.NET Core · SQL Server · Next.js · Docker |
-| [**InnoShop**](https://github.com/meshvelianitemo/_InnoShop) | Web API split into User and Product services, JWT in HTTP-only cookies, email verification | ASP.NET Core · microservices |
-| [**WarehouseManager**](https://github.com/meshvelianitemo/WarehouseManager) | warehouse management: a layered Web API and a WinForms desktop client | ASP.NET Core · WinForms · SQL Server |
-| [**FinSight**](https://github.com/meshvelianitemo/FinSight) | personal finance tracker: budgets, spending analytics, monthly reports | ASP.NET Core · SQL Server |
-| **SQL databases** | [ECommerce-SQL-DB](https://github.com/meshvelianitemo/ECommerce-SQL-DB): an e-commerce schema with triggers for stock consistency and safe orders<br>[Normalized_DB](https://github.com/meshvelianitemo/Normalized_DB): a relational model normalized up to 3NF, with seed scripts | T-SQL |
+<p align="center">
+  <img src="assets/panels/light/open-source.png#gh-light-mode-only" width="100%" alt="temo@old-hollow ~/open-source> git log --author=temo"><img src="assets/panels/dark/open-source.png#gh-dark-mode-only" width="100%" alt="temo@old-hollow ~/open-source> git log --author=temo"><br>
+  <a href="https://github.com/Nutsubidze423/Sarke#gh-light-mode-only"><img src="assets/panels/light/sarke.png" width="100%" alt="Sarke, Hacktoberfest 2026, 40 commits: one desk, many Windows PCs. One mouse and keyboard across machines, windows moved between screens, a shared clipboard and file drag. I built the window capture, the JPEG frame pipeline, desk mode, cross-PC file transfer and the installer. C++, CMake, Windows."></a><a href="https://github.com/Nutsubidze423/Sarke#gh-dark-mode-only"><img src="assets/panels/dark/sarke.png" width="100%" alt="Sarke, Hacktoberfest 2026, 40 commits: one desk, many Windows PCs. One mouse and keyboard across machines, windows moved between screens, a shared clipboard and file drag. I built the window capture, the JPEG frame pipeline, desk mode, cross-PC file transfer and the installer. C++, CMake, Windows."></a>
+</p>
 
-### `~/open-source $ git log --author=temo`
-
-**[Sarke](https://github.com/Nutsubidze423/Sarke)**: one desk, many Windows PCs. One mouse and keyboard across machines, windows moved between screens, a shared clipboard and file drag. For Hacktoberfest 2026 I built the window capture, the JPEG frame pipeline, desk mode, cross-PC file transfer and the installer: 40 commits.<br>
-<sub>C++ · CMake · Windows · <a href="https://sarke-nine.vercel.app">website</a></sub>
-
-### `~/side-quest $ ./lantern-wanderer`
-
-<a href="https://github.com/meshvelianitemo/lantern-wanderer"><img src="https://raw.githubusercontent.com/meshvelianitemo/lantern-wanderer/main/media/gifs/00_the_scarf.gif" width="480" align="right" alt="The wanderer running at night while their orange scarf burns shorter"></a>
-
-The hooded figure up there is the hero of **[Lantern Wanderer](https://github.com/meshvelianitemo/lantern-wanderer)**, a 2D pixel-art game I'm making in Godot. You carry the last ember down through crystal caves and drowned halls; light is the mechanic, and every ember you give away makes yours smaller.
-
-<sub>Godot · GDScript · Python asset pipeline</sub>
-
-<br clear="right">
+<p align="center">
+  <img src="assets/panels/light/side-quest.png#gh-light-mode-only" width="100%" alt="temo@old-hollow ~/side-quest> ./lantern-wanderer"><img src="assets/panels/dark/side-quest.png#gh-dark-mode-only" width="100%" alt="temo@old-hollow ~/side-quest> ./lantern-wanderer"><br>
+  <a href="https://github.com/meshvelianitemo/lantern-wanderer#gh-light-mode-only"><img src="assets/panels/light/lantern-wanderer.png" width="50%" alt="Lantern Wanderer: the hooded figure up there is the hero of my game, a 2D pixel-art adventure made in Godot. You carry the last ember down through crystal caves and drowned halls. Light is the mechanic, and every ember you give away makes yours smaller. Godot, GDScript, Python."></a><a href="https://github.com/meshvelianitemo/lantern-wanderer#gh-dark-mode-only"><img src="assets/panels/dark/lantern-wanderer.png" width="50%" alt="Lantern Wanderer: the hooded figure up there is the hero of my game, a 2D pixel-art adventure made in Godot. You carry the last ember down through crystal caves and drowned halls. Light is the mechanic, and every ember you give away makes yours smaller. Godot, GDScript, Python."></a><a href="https://github.com/meshvelianitemo/lantern-wanderer"><img src="assets/scarf.gif" width="50%" alt="The wanderer running at night while their orange scarf burns shorter"></a>
+</p>
 
 <sub>The terminal is redrawn every night by a GitHub Action from public GitHub data.</sub>

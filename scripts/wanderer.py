@@ -74,10 +74,17 @@ CLOAK = (176, 136, 226)  # the hero's cloak, lightened for text
 EMBER = (255, 122, 26)
 AMBER = (245, 165, 36)
 GLOW = (255, 196, 110)
+# The window is a chunky pixel frame, like an old RPG dialogue box, with a name plate on top.
+FRAME_OUTER = (88, 62, 130)  # the hero's cloak, darkened
+FRAME_INNER = (150, 98, 44)  # a dim amber line inside it
+NAME_PLATE = "THE WANDERER"
 GLOW_RADIUS = 96
 GLOW_STRENGTH = 0.7
 
 FONT_SIZE, LINE = 17, 24
+FRAME_PIXEL = 4  # one pixel of the frame; the studs are 4 of them across
+FRAME_TOP = 18  # extra room above the text, for the name plate
+PLATE_HEIGHT, PLATE_FONT_SIZE = 30, 16
 PAD_X, PAD_Y = 26, 22
 PIXEL = 11  # screen pixels per sprite pixel
 HERO_X = 40
@@ -113,10 +120,35 @@ class Terminal:
         self.cw = self.regular.getlength("M")
         self.info = info_lines(stats)
         self.rows = len(self.info) + 4  # command, blank, info..., blank, farewell
-        self.height = PAD_Y * 2 + self.rows * LINE
+        self.height = FRAME_TOP + PAD_Y * 2 + self.rows * LINE
         self.hero = self._load_hero()
-        self.hero_y = PAD_Y + 2 * LINE + (len(self.info) * LINE - self.hero[0].height) // 2
+        self.hero_y = self._y(2) + (len(self.info) * LINE - self.hero[0].height) // 2
         self.glow = self._glow(GLOW_RADIUS)
+        self.border = self._frame(ImageFont.truetype(str(fonts / "JetBrainsMono-Bold.ttf"), PLATE_FONT_SIZE))
+        # 255 inside the window. Its corners are cut away in one frame pixel, a step rather than a curve.
+        self.window = Image.new("L", (WIDTH, self.height), 255)
+        u = FRAME_PIXEL
+        for x, y in ((0, 0), (WIDTH - u, 0), (0, self.height - u), (WIDTH - u, self.height - u)):
+            self.window.paste(0, (x, y, x + u, y + u))
+
+    def _frame(self, font: ImageFont.FreeTypeFont) -> Image.Image:
+        """The pixel frame, drawn once and laid over every frame: a purple border with a dim amber line inside,
+        an ember stud in each corner, and a name plate on the top edge."""
+        u, w, h = FRAME_PIXEL, WIDTH, self.height
+        im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        d = ImageDraw.Draw(im)
+        d.rectangle((0, 0, w - 1, h - 1), outline=FRAME_OUTER, width=2 * u)
+        d.rectangle((3 * u, 3 * u, w - 1 - 3 * u, h - 1 - 3 * u), outline=FRAME_INNER, width=u // 2)
+        for x, y in ((0, 0), (w - 4 * u, 0), (0, h - 4 * u), (w - 4 * u, h - 4 * u)):
+            d.rectangle((x, y, x + 4 * u - 1, y + 4 * u - 1), fill=EMBER)
+            d.rectangle((x + u, y + u, x + 3 * u - 1, y + 3 * u - 1), fill=GLOW)
+        half = round(d.textlength(NAME_PLATE, font=font) / 2) + 18
+        left, right = w // 2 - half, w // 2 + half
+        d.rectangle((left, 0, right, PLATE_HEIGHT), fill=BG, outline=FRAME_INNER, width=u // 2)
+        d.rectangle((left - u, u, left, PLATE_HEIGHT - u), fill=FRAME_OUTER)
+        d.rectangle((right, u, right + u, PLATE_HEIGHT - u), fill=FRAME_OUTER)
+        d.text((w / 2, PLATE_HEIGHT / 2), NAME_PLATE, font=font, fill=AMBER, anchor="mm")
+        return im
 
     def _load_hero(self) -> list[Image.Image]:
         sheet = Image.open(SPRITE).convert("RGBA")
@@ -195,10 +227,11 @@ class Terminal:
             d.text((x, self._y(row)), text, font=self.regular, fill=MUTED)
             if cursor:
                 self._cursor(d, x + len(text) * self.cw, row)
+        im.paste(self.border, (0, 0), self.border)
         return im
 
-    def _y(self, row: int) -> float:
-        return PAD_Y + row * LINE
+    def _y(self, row: int) -> int:
+        return FRAME_TOP + PAD_Y + row * LINE
 
     def _prompt(self, d: ImageDraw.ImageDraw, row: int) -> float:
         x, y = PAD_X, self._y(row)
@@ -256,15 +289,27 @@ def animate(t: Terminal) -> tuple[list[Image.Image], list[int]]:
     return frames, durations
 
 
-def save(frames: list[Image.Image], durations: list[int], path: Path) -> None:
-    # One shared palette for every frame, so colours never shift between frames.
+CLEAR = 255  # the palette slot kept for transparency: the corners cut off the window
+
+
+def save(frames: list[Image.Image], durations: list[int], path: Path, window: Image.Image) -> None:
+    # One shared palette for every frame, so colours never shift between frames. It has 255 colours,
+    # and slot 255 is a colour no frame uses, marked transparent for the corners.
     sample = Image.new("RGB", (frames[0].width, frames[0].height * 3))
     for i, f in enumerate((frames[-1], frames[-9], frames[len(frames) // 2])):
         sample.paste(f, (0, i * f.height))
-    palette = sample.quantize(colors=255, method=Image.Quantize.MEDIANCUT)
-    indexed = [f.quantize(palette=palette, dither=Image.Dither.NONE) for f in frames]
+    palette = sample.quantize(colors=CLEAR, method=Image.Quantize.MEDIANCUT)
+    colours = palette.getpalette()[:CLEAR * 3]
+    palette.putpalette(colours + [0, 0, 0] * (CLEAR - len(colours) // 3) + [255, 0, 255])
+    outside = window.point(lambda v: 255 - v)
+    indexed = []
+    for f in frames:
+        f = f.quantize(palette=palette, dither=Image.Dither.NONE)
+        f.paste(CLEAR, (0, 0), outside)
+        indexed.append(f)
     path.parent.mkdir(parents=True, exist_ok=True)
-    indexed[0].save(path, save_all=True, append_images=indexed[1:], duration=durations, loop=0, optimize=False, disposal=1)
+    indexed[0].save(path, save_all=True, append_images=indexed[1:], duration=durations, loop=0, optimize=False,
+                    disposal=1, transparency=CLEAR)
 
 
 def load_stats(user: str, cache: Path) -> dict:
@@ -286,7 +331,7 @@ def main() -> None:
     user = os.environ.get("GITHUB_USER", "meshvelianitemo")
     terminal = Terminal(load_stats(user, out / "stats.json"))
     frames, durations = animate(terminal)
-    save(frames, durations, out / "wanderer.gif")
+    save(frames, durations, out / "wanderer.gif", terminal.window)
     size = (out / "wanderer.gif").stat().st_size
     print(f"drew {out / 'wanderer.gif'}: {len(frames)} frames, {sum(durations) / 1000:.1f} s, {size // 1024} KB")
 
